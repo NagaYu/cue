@@ -1,0 +1,5 @@
+{"path": "data/sample/en_netflix.srt", "lang": "en", "norm": "netflix"}
+{"path": "data/sample/de_netflix.srt", "lang": "de", "norm": "netflix"}
+{"path": "data/sample/ja_netflix.srt", "lang": "ja", "norm": "netflix"}
+{"path": "data/sample/zh_bbc.srt", "lang": "zh", "norm": "bbc"}
+{"path": "data/sample/th_netflix.srt", "lang": "th", "norm": "netflix"}

@@ -1,0 +1,62 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "cue-resegment"
+version = "0.1.0"
+description = "Cue: a small multilingual model that estimates subtitle break cost, plus a constraint-satisfying re-segmenter."
+readme = "README.md"
+requires-python = ">=3.9"
+license = { text = "Apache-2.0" }
+authors = [{ name = "Cue authors" }]
+keywords = ["subtitles", "segmentation", "SubER", "captioning", "multilingual"]
+
+# The *core* library (invert / dp / profiles / baselines / cli / metrics) runs
+# with only the standard library so that `cue resegment` and the pytest suite
+# work in a minimal environment. Heavy dependencies live in extras below.
+dependencies = []
+
+[project.optional-dependencies]
+# Neural BreakScorer training / inference.
+model = [
+    "torch>=2.0",
+    "transformers>=4.40",
+    "tokenizers>=0.15",
+]
+# Dataset construction and Hugging Face publishing.
+data = [
+    "datasets>=2.18",
+    "huggingface_hub>=0.23",
+]
+# ONNX / GGUF export and CPU timing.
+export = [
+    "onnx>=1.15",
+    "onnxruntime>=1.17",
+    "optimum>=1.19",
+]
+# Benchmarks + figures.
+eval = [
+    "matplotlib>=3.7",
+    "numpy>=1.24",
+]
+# Reference SubER implementation (preferred when present; a self-contained
+# fallback lives in cue/metrics/suber.py).
+suber = ["suber>=1.0"]
+# Word segmenters for no-space languages (drive the mid-word guarantee/metrics).
+seg = ["fugashi>=1.3", "unidic-lite>=1.0", "jieba>=0.42", "pythainlp>=4.0"]
+# Gradio Space.
+app = ["gradio>=4.0"]
+dev = ["pytest>=7.0"]
+all = [
+    "cue-resegment[model,data,export,eval,suber,seg,app,dev]",
+]
+
+[project.scripts]
+cue = "cue.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["cue*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
