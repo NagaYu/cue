@@ -8,7 +8,7 @@ version = "0.1.0"
 description = "Cue: a small multilingual model that estimates subtitle break cost, plus a constraint-satisfying re-segmenter."
 readme = "README.md"
 requires-python = ">=3.9"
-license = { text = "Apache-2.0" }
+license = { text = "LicenseRef-Proprietary" }
 authors = [{ name = "Cue authors" }]
 keywords = ["subtitles", "segmentation", "SubER", "captioning", "multilingual"]
 

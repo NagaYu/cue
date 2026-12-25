@@ -1,5 +1,4 @@
 ---
-license: apache-2.0
 library_name: cue-resegment
 pipeline_tag: token-classification
 tags:
@@ -24,7 +23,6 @@ metrics:
 # Cue — subtitle break-cost estimation + constraint-satisfying re-segmentation
 
 [![CI](https://github.com/NagaYu/cue/actions/workflows/ci.yml/badge.svg)](https://github.com/NagaYu/cue/actions/workflows/ci.yml)
-[![License](https://img.shields.io/badge/license-Apache--2.0-blue.svg)](LICENSE)
 [![Python](https://img.shields.io/badge/python-3.9%2B-blue.svg)](pyproject.toml)
 
 **Links:** 🤗 [Space (live demo)](https://huggingface.co/spaces/NagaYu/cue-resegmenter) ·
@@ -147,7 +145,7 @@ an oracle DP recovers it exactly).
 
 ## Data & licensing
 
-The `data/sample/` clips are short **synthetic** examples (Apache-2.0), not
+The `data/sample/` clips are short **synthetic** examples, not
 third-party subtitles. For real corpora, `scripts/build_dataset.py` records a
 per-clip licence and, for material that **cannot be redistributed**, emits
 **annotation-only** rows (timing + break positions, no transcript body). See
@@ -172,3 +170,11 @@ Covers: outputs always satisfy hard constraints; inversion round-trips and the
 oracle DP recovers gold (upper bound); **no break falls inside a Japanese word**;
 borrowing time improves density where silence is available; Cue beats greedy on
 SubER; profiles are swappable.
+
+## License
+
+Proprietary — Copyright (c) 2026 Yuta Nagao, all rights reserved.
+This repository is public for evaluation only; no licence to use, copy,
+modify, or distribute is granted. The project is available for
+acquisition or licensing — contact via
+https://nagayu-portfolio.nagayu.workers.dev/en
