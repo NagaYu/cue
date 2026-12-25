@@ -2,8 +2,8 @@
 
 **The `sample/` clips are short, synthetic examples** written for this repository
 so the pipeline (`build_dataset.py` → benchmark → figures) runs end to end. They
-are released under the repository's Apache-2.0 licence and are **not** drawn from
-any third-party subtitle track.
+are covered by the repository's proprietary licence (see [`LICENSE`](../LICENSE))
+and are **not** drawn from any third-party subtitle track.
 
 ## Collecting real material (what `scripts/build_dataset.py` expects)
 
